@@ -1,14 +1,12 @@
 package org.firstinspires.ftc.teamcode.util.controlcommands;
 
-import org.firstinspires.ftc.teamcode.subsystems.driveTrain.MecanumDriveSubsystem;
+import org.firstinspires.ftc.teamcode.util.SubsystemContainer;
 
 public class ActuatorCommands {
-    private final MecanumDriveSubsystem mecanumDriveSubsystem;
+    private final SubsystemContainer container;
 
-    public ActuatorCommands(
-            MecanumDriveSubsystem mecanumDriveSubsystem
-    ) {
-        this.mecanumDriveSubsystem = mecanumDriveSubsystem;
+    public ActuatorCommands(SubsystemContainer subsystemContainer) {
+        this.container = subsystemContainer;
     }
 
     // Commands here /ᐠ｡ꞈ｡ᐟ\

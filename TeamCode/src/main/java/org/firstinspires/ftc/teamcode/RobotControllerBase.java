@@ -102,7 +102,7 @@ public abstract class RobotControllerBase {
         return dataLogger;
     }
 
-    protected static abstract class Builder {
+    protected static abstract class Builder<T extends Builder<T>> {
         protected HardwareMap hardwareMap;
         protected Telemetry telemetry;
         protected Gamepad driverController;
@@ -115,13 +115,40 @@ public abstract class RobotControllerBase {
             this.logFilePrefix = "RobotController";
         }
 
-        public Builder initializeDefaults(SympleCommandOpMode opMode) {
+        public T initializeDefaults(SympleCommandOpMode opMode) {
             this.hardwareMap = opMode.hardwareMap;
             this.telemetry = opMode.telemetry;
             this.driverController = opMode.gamepad1;
             this.actionController = opMode.gamepad2;
-            return this;
+            return this.me();
         }
+
+        public T setTelemetry(Telemetry telemetry) {
+            this.telemetry = telemetry;
+            return this.me();
+        }
+
+        public T setDriverController(Gamepad driverController) {
+            this.driverController = driverController;
+            return this.me();
+        }
+
+        public T setActionController(Gamepad actionController) {
+            this.actionController = actionController;
+            return this.me();
+        }
+
+        public T setLogData(boolean logData) {
+            this.logData = logData;
+            return this.me();
+        }
+
+        public T setLogFilePrefix(String logFilePrefix) {
+            this.logFilePrefix = logFilePrefix;
+            return this.me();
+        }
+
+        protected abstract T me();
 
         public abstract RobotControllerBase build();
     }

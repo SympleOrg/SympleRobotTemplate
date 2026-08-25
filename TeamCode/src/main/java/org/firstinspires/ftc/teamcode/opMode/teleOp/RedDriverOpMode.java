@@ -6,7 +6,7 @@ import org.firstinspires.ftc.teamcode.TeleOpRobotController;
 import org.firstinspires.ftc.teamcode.util.TeamColor;
 import org.firstinspires.ftc.teamcode.util.opModes.SympleCommandOpMode;
 
-@TeleOp(name = "Red Team - Driver")
+@TeleOp(name = "Red Team - Driver", group = "drive")
 public class RedDriverOpMode extends SympleCommandOpMode {
     @Override
     public void initialize() {

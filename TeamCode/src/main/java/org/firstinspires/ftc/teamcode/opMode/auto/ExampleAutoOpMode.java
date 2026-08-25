@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.firstinspires.ftc.teamcode.AutoRobotController;
+import org.firstinspires.ftc.teamcode.util.TeamColor;
 import org.firstinspires.ftc.teamcode.util.opModes.SympleCommandOpMode;
 
 @Autonomous(name = "Example auto", group = "auto")
@@ -13,6 +14,7 @@ public class ExampleAutoOpMode extends SympleCommandOpMode {
     public void initialize() {
         this.robotController = new AutoRobotController.Builder()
                 .initializeDefaults(this)
+                .setTeamColor(TeamColor.BLUE)
                 .build();
     }
 }
