@@ -1,15 +1,18 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 
 /**
  * Contains all robot-wide constants for the robot.
  */
+@Configurable
 public class RobotConstants {
 
     /**
      * Constants related to the robot's drivetrain.
      */
+    @Configurable
     public static class DriveConstants {
         /** Number of encoder ticks per motor revolution. */
         public static final double TICKS_PER_REV = 2000;

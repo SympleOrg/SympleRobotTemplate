@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.util.opModes;
 import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.telemetry.JoinedTelemetry;
 import com.bylazar.telemetry.PanelsTelemetry;
+import com.qualcomm.robotcore.eventloop.opmode.Utility;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -24,7 +25,7 @@ import org.firstinspires.ftc.teamcode.util.SympleServo;
  * </ol>
  */
 @Configurable
-@TeleOp(name = "Servo Tuner", group = "tune")
+@Utility(name = "Servo Tuner", description = "Tune Servos")
 public class ServoTunerOpMode extends CommandOpMode {
 
     /**

@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.util.opModes;
 import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.telemetry.JoinedTelemetry;
 import com.bylazar.telemetry.PanelsTelemetry;
+import com.qualcomm.robotcore.eventloop.opmode.Utility;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
@@ -24,7 +25,7 @@ import org.firstinspires.ftc.teamcode.maps.MotorMap;
  * </ol>
  */
 @Configurable
-@TeleOp(name = "Motor Tuner", group = "tune")
+@Utility(name = "Motor Tuner", description = "Tune Servos")
 public class MotorTunerOpMode extends CommandOpMode {
     /**
      * The power to apply to the selected motor when activated.
