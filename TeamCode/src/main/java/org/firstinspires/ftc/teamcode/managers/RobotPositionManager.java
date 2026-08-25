@@ -22,6 +22,7 @@ import org.firstinspires.ftc.teamcode.util.MathUtil;
  * <p>Provides methods to get heading from the gyro, heading from wheel encoders,
  * relative heading, wheel distances, and to reset the heading reference.</p>
  */
+@Deprecated
 public class RobotPositionManager {
 
     /** The BHI260IMU used to measure robot orientation. */

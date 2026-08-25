@@ -12,6 +12,8 @@ import org.firstinspires.ftc.teamcode.util.controlcommands.ActuatorCommands;
 import org.firstinspires.ftc.teamcode.util.controlcommands.DriverCommands;
 
 public class TeleOpRobotController extends RobotControllerBase {
+
+    private final TeamColor teamColor;
     private final SubsystemContainer container;
 
     private final DriverCommands driverCommands;
@@ -25,6 +27,8 @@ public class TeleOpRobotController extends RobotControllerBase {
             this.getDataLogger().addThrowable(exception);
             throw exception;
         }
+
+        this.teamColor = teamColor;
 
         this.container = new SubsystemContainer(
                 new MecanumDriveSubsystem(this.getHardwareMap(), this.getTelemetry(), this.getDataLogger())
