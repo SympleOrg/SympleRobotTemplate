@@ -6,13 +6,14 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.subsystems.driveTrain.MecanumDriveSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.driveTrain.commands.mecanumDrive.MecanumArcadeDriveCommand;
+import org.firstinspires.ftc.teamcode.util.SubsystemContainer;
 import org.firstinspires.ftc.teamcode.util.TeamColor;
 import org.firstinspires.ftc.teamcode.util.controlcommands.ActuatorCommands;
 import org.firstinspires.ftc.teamcode.util.controlcommands.DriverCommands;
 import org.firstinspires.ftc.teamcode.util.opModes.SympleCommandOpMode;
 
 public class TeleOpRobotController extends RobotControllerBase {
-    private final MecanumDriveSubsystem mecanumDriveSubsystem;
+    private final SubsystemContainer container;
 
     private final DriverCommands driverCommands;
     private final ActuatorCommands actuatorCommands;
@@ -26,15 +27,12 @@ public class TeleOpRobotController extends RobotControllerBase {
             throw exception;
         }
 
-        this.mecanumDriveSubsystem = new MecanumDriveSubsystem(this.getHardwareMap(), this.getTelemetry(), this.getDataLogger());
-
-        this.driverCommands = new DriverCommands(
-                this.mecanumDriveSubsystem
+        this.container = new SubsystemContainer(
+                new MecanumDriveSubsystem(this.getHardwareMap(), this.getTelemetry(), this.getDataLogger())
         );
 
-        this.actuatorCommands = new ActuatorCommands(
-                this.mecanumDriveSubsystem
-        );
+        this.driverCommands = new DriverCommands(this.container);
+        this.actuatorCommands = new ActuatorCommands(this.container);
     }
 
     @Override
@@ -44,7 +42,7 @@ public class TeleOpRobotController extends RobotControllerBase {
 
     @Override
     public void initialize() {
-        this.mecanumDriveSubsystem.setDefaultCommand(new MecanumArcadeDriveCommand(this.mecanumDriveSubsystem, this.driverController));
+        this.container.driveTrain().setDefaultCommand(new MecanumArcadeDriveCommand(this.container.driveTrain(), this.driverController));
     }
 
     @Override
@@ -67,7 +65,7 @@ public class TeleOpRobotController extends RobotControllerBase {
 
     }
 
-    public static class Builder extends RobotControllerBase.Builder {
+    public static class Builder extends RobotControllerBase.Builder<Builder> {
         private TeamColor teamColor;
 
         public Builder() {
@@ -80,8 +78,7 @@ public class TeleOpRobotController extends RobotControllerBase {
         }
 
         @Override
-        public Builder initializeDefaults(SympleCommandOpMode opMode) {
-            super.initializeDefaults(opMode);
+        protected Builder me() {
             return this;
         }
 

@@ -5,15 +5,17 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.subsystems.driveTrain.MecanumDriveSubsystem;
-import org.firstinspires.ftc.teamcode.util.opModes.SympleCommandOpMode;
+import org.firstinspires.ftc.teamcode.util.SubsystemContainer;
 
 public class AutoRobotController extends RobotControllerBase {
-    private final MecanumDriveSubsystem mecanumDriveSubsystem;
+    private final SubsystemContainer container;
 
     public AutoRobotController(HardwareMap hMap, Telemetry telemetry, Gamepad driverController, Gamepad actionController, String logFilePrefix, boolean logData) {
         super(hMap, telemetry, driverController, actionController, logFilePrefix, logData);
 
-        this.mecanumDriveSubsystem = new MecanumDriveSubsystem(this.getHardwareMap(), this.getTelemetry(), this.getDataLogger());
+        this.container = new SubsystemContainer(
+                new MecanumDriveSubsystem(this.getHardwareMap(), this.getTelemetry(), this.getDataLogger())
+        );
     }
 
     @Override
@@ -46,14 +48,13 @@ public class AutoRobotController extends RobotControllerBase {
 
     }
 
-    public static class Builder extends RobotControllerBase.Builder {
+    public static class Builder extends RobotControllerBase.Builder<Builder> {
         public Builder() {
             this.logFilePrefix = "Auto";
         }
 
         @Override
-        public Builder initializeDefaults(SympleCommandOpMode opMode) {
-            super.initializeDefaults(opMode);
+        protected Builder me() {
             return this;
         }
 
